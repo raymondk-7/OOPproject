@@ -9,8 +9,7 @@
  * @author (your name)
  * @version (a version number or a date)
  */
-public class Typist
-{
+public class Typist {
     // Fields of class Typist
     // Hint: you will need six fields. Think carefully about their types.
     // One of them tracks how far along the passage the typist has reached.
@@ -18,8 +17,12 @@ public class Typist
     // A third tracks HOW MANY turns of burnout remain (not just whether they are burnt out).
     // The remaining three should be fairly obvious.
 
-
-
+    String userName;
+    char unicode;
+    int progress;
+    boolean burnout;
+    int turnsLeft;
+    double accuracy;
 
     // Constructor of class Typist
     /**

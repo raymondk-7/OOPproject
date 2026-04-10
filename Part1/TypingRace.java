@@ -12,8 +12,8 @@ import java.lang.Math;
  * @author TyPosaurus
  * @version 0.7 (the other 0.3 is left as an exercise for the reader)
  */
-public class TypingRace
-{
+public class TypingRace {
+
     private int passageLength;   // Total characters in the passage to type
     private Typist seat1Typist;
     private Typist seat2Typist;
