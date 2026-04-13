@@ -17,25 +17,27 @@ public class Typist {
     // A third tracks HOW MANY turns of burnout remain (not just whether they are burnt out).
     // The remaining three should be fairly obvious.
 
-    String userName;
-    char unicode;
+    String typistName;
+    char typistSymbol;
     int progress;
     boolean burnout;
     int turnsLeft;
-    double accuracy;
+    double typistAccuracy;
 
     // Constructor of class Typist
+
     /**
      * Constructor for objects of class Typist.
      * Creates a new typist with a given symbol, name, and accuracy rating.
      *
-     * @param typistSymbol  a single Unicode character representing this typist (e.g. '①', '②', '③')
-     * @param typistName    the name of the typist (e.g. "TURBOFINGERS")
+     * @param typistSymbol   a single Unicode character representing this typist (e.g. '①', '②', '③')
+     * @param typistName     the name of the typist (e.g. "TURBOFINGERS")
      * @param typistAccuracy the typist's accuracy rating, between 0.0 and 1.0
      */
-    public Typist(char typistSymbol, String typistName, double typistAccuracy)
-    {
-
+    public Typist(char typistSymbol, String typistName, double typistAccuracy) {
+        this.typistSymbol = typistSymbol;
+        this.typistName = typistName;
+        this.typistAccuracy = typistAccuracy;
     }
 
 
@@ -47,9 +49,9 @@ public class Typist {
      *
      * @param turns the number of turns the burnout will last
      */
-    public void burnOut(int turns)
-    {
-
+    public void burnOut(int turns) {
+        System.out.println("! BURNOUT !")
+        System.out.println("Burning out will last " + turns + " more turns.");
     }
 
     /**
@@ -57,9 +59,15 @@ public class Typist {
      * When the counter reaches zero, the typist recovers automatically.
      * Has no effect if the typist is not currently burnt out.
      */
-    public void recoverFromBurnout()
-    {
+    public void recoverFromBurnout() {
+        if (this.isBurntOut()) {
+            this.turnsLeft--;
 
+            if (this.turnsLeft <= 0) {
+                this.isBurntOut() = false;
+                this.turnsLeft = 0;
+            }
+        }
     }
 
     /**
@@ -67,11 +75,10 @@ public class Typist {
      *
      * @return accuracy as a double between 0.0 and 1.0
      */
-    public double getAccuracy()
-    {
-        return 0.0; // placeholder - replace with correct implementation
-    }
+    public double getAccuracy() {
 
+        return 0.0;
+    }
     /**
      * Returns the typist's current progress through the passage.
      * Progress is measured in characters typed correctly so far.
