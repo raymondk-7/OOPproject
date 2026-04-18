@@ -20,7 +20,7 @@ public class Typist {
     String typistName;
     char typistSymbol;
     int progress;
-    boolean burnout;
+    boolean burnoutState;
     int turnsLeft;
     double typistAccuracy;
 
@@ -38,6 +38,10 @@ public class Typist {
         this.typistSymbol = typistSymbol;
         this.typistName = typistName;
         this.typistAccuracy = typistAccuracy;
+
+        this.progress = 0;
+        this.burnoutState = false;
+        this.turnsLeft = 0;
     }
 
 
@@ -50,7 +54,7 @@ public class Typist {
      * @param turns the number of turns the burnout will last
      */
     public void burnOut(int turns) {
-        System.out.println("! BURNOUT !")
+        System.out.println("! BURNOUT !");
         System.out.println("Burning out will last " + turns + " more turns.");
     }
 
@@ -64,7 +68,7 @@ public class Typist {
             this.turnsLeft--;
 
             if (this.turnsLeft <= 0) {
-                this.isBurntOut() = false;
+                this.burnoutState = false;
                 this.turnsLeft = 0;
             }
         }
@@ -77,7 +81,7 @@ public class Typist {
      */
     public double getAccuracy() {
 
-        return 0.0;
+        return typistAccuracy;
     }
     /**
      * Returns the typist's current progress through the passage.
@@ -88,7 +92,8 @@ public class Typist {
      */
     public int getProgress()
     {
-        return 0; // placeholder - replace with correct implementation
+        return progress;
+
     }
 
     /**
@@ -98,7 +103,8 @@ public class Typist {
      */
     public String getName()
     {
-        return ""; // placeholder - replace with correct implementation
+        return typistName;
+
     }
 
     /**
@@ -108,7 +114,8 @@ public class Typist {
      */
     public char getSymbol()
     {
-        return ' '; // placeholder - replace with correct implementation
+        return typistSymbol;
+
     }
 
     /**
@@ -119,7 +126,7 @@ public class Typist {
      */
     public int getBurnoutTurnsRemaining()
     {
-        return 0; // placeholder - replace with correct implementation
+        return turnsLeft;
     }
 
     /**
@@ -128,7 +135,9 @@ public class Typist {
      */
     public void resetToStart()
     {
-
+        progress = 0;
+        burnoutState = false;
+        turnsLeft = 0;
     }
 
     /**
@@ -138,7 +147,7 @@ public class Typist {
      */
     public boolean isBurntOut()
     {
-        return false; // placeholder - replace with correct implementation
+        return burnoutState;
     }
 
     /**
@@ -147,7 +156,7 @@ public class Typist {
      */
     public void typeCharacter()
     {
-
+        this.progress++;
     }
 
     /**
@@ -158,7 +167,11 @@ public class Typist {
      */
     public void slideBack(int amount)
     {
+        this.progress -= amount;
 
+        if (this.progress < 0) {
+            this.progress = 0;
+        }
     }
 
     /**
@@ -169,7 +182,13 @@ public class Typist {
      */
     public void setAccuracy(double newAccuracy)
     {
-
+        if (newAccuracy < 0.0) {
+            this.typistAccuracy = 0.0;
+        } else if (newAccuracy > 1.0) {
+            this.typistAccuracy = 1.0;
+        } else {
+            this.typistAccuracy = newAccuracy;
+        }
     }
 
     /**
@@ -179,7 +198,7 @@ public class Typist {
      */
     public void setSymbol(char newSymbol)
     {
-
+        this.typistSymbol = newSymbol;
     }
 
 }
