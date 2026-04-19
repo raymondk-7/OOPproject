@@ -17,12 +17,12 @@ public class Typist {
     // A third tracks HOW MANY turns of burnout remain (not just whether they are burnt out).
     // The remaining three should be fairly obvious.
 
-    String typistName;
-    char typistSymbol;
-    int progress;
-    boolean burnoutState;
-    int turnsLeft;
-    double typistAccuracy;
+    private String typistName;
+    private char typistSymbol;
+    private int progress;
+    private boolean burnoutState;
+    private int turnsLeft;
+    private double typistAccuracy;
 
     // Constructor of class Typist
 
