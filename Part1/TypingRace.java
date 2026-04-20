@@ -82,6 +82,7 @@ public class TypingRace {
         // (Ty was in a hurry here)
         seat1Typist.resetToStart();
         seat2Typist.resetToStart();
+        seat3Typist.resetToStart();
 
         while (!finished)
         {
@@ -105,7 +106,17 @@ public class TypingRace {
             } catch (Exception e) {}
         }
 
-        // TODO (Task 2a): Print the winner's name here
+        // TODO (Task 2a): Print the winner's name here (DONE)
+
+        System.out.println("★★★ RACE FINISHED !!! ★★★");
+        if (raceFinishedBy(seat1Typist)) {
+            System.out.println("★★★ THE WINNER IS: " + seat1Typist.getName() + "! ★★★");
+        } else if (raceFinishedBy(seat2Typist)) {
+            System.out.println("★★★ THE WINNER IS: " + seat2Typist.getName() + "! ★★★");
+        } else {
+            System.out.println("★★★ THE WINNER IS: " + seat3Typist.getName() + "! ★★★");
+        }
+
     }
 
     /**
@@ -259,4 +270,17 @@ public class TypingRace {
         }
     }
 
+    public static void main(String[] a) {
+
+        // Typing race made
+        TypingRace race = new TypingRace(50);
+
+        // Adding typists' symbol, name, accuracy and seat number
+        race.addTypist(new Typist('①', "Alice", 0.8), 1);
+        race.addTypist(new Typist('②', "Bob", 0.7), 2);
+        race.addTypist(new Typist('③', "Charlie", 0.6), 3);
+
+        // Starting the race
+        race.startRace();
+    }
 }

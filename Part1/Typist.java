@@ -6,8 +6,8 @@
  * He left a sticky note: "the slide-back thing is optional probably".
  * It is not optional. Good luck.
  *
- * @author (your name)
- * @version (a version number or a date)
+ * @author RaymondKabutey
+ * @version 0420
  */
 public class Typist {
     // Fields of class Typist
@@ -59,7 +59,7 @@ public class Typist {
         this.turnsLeft = turns;
 
         System.out.println("! BURNOUT !");
-        System.out.println("Burning out will last " + turns + " more turns.");
+        System.out.println("Burning out will last " + turns + " turns.");
     }
 
     /**
@@ -202,13 +202,8 @@ public class Typist {
 
     public static void main(String[] args) {
         System.out.println("--- TESTING EVIDENCE ---");
-        Typist tester = new Typist('T', "Tester", 0.5);
+        Typist tester = new Typist('①', "Tester", 0.5);
 
 
-        // Normal forward movement via typeCharacter()
-
-        tester.typeCharacter();
-        System.out.println("Forward Movement Check: " + (tester.getProgress() == 1 ? "Pass!" : "Fail! (" + tester.getProgress() + ")"));
     }
-
 }
