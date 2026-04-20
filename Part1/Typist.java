@@ -54,6 +54,10 @@ public class Typist {
      * @param turns the number of turns the burnout will last
      */
     public void burnOut(int turns) {
+
+        this.burnoutState = true;
+        this.turnsLeft = turns;
+
         System.out.println("! BURNOUT !");
         System.out.println("Burning out will last " + turns + " more turns.");
     }
@@ -194,6 +198,26 @@ public class Typist {
     public void setSymbol(char newSymbol)
     {
         this.typistSymbol = newSymbol;
+    }
+
+    public static void main(String[] args) {
+        System.out.println("--- TESTING EVIDENCE ---");
+        Typist tester = new Typist('T', "Tester", 0.5);
+
+
+        // That resetToStart() clears both progress and burnout state
+        tester.typeCharacter();
+        System.out.println(tester.progress);
+        tester.burnOut(4);
+        tester.recoverFromBurnout();
+        tester.recoverFromBurnout();
+        System.out.println(tester.burnoutState);
+        System.out.println("Turns left: " + tester.turnsLeft);
+        tester.resetToStart();
+        System.out.println(tester.burnoutState);
+        System.out.println("Turns left: " + tester.turnsLeft);
+        System.out.println(tester.progress);
+
     }
 
 }
