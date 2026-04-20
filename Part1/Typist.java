@@ -205,19 +205,10 @@ public class Typist {
         Typist tester = new Typist('T', "Tester", 0.5);
 
 
-        // That resetToStart() clears both progress and burnout state
-        tester.typeCharacter();
-        System.out.println(tester.progress);
-        tester.burnOut(4);
-        tester.recoverFromBurnout();
-        tester.recoverFromBurnout();
-        System.out.println(tester.burnoutState);
-        System.out.println("Turns left: " + tester.turnsLeft);
-        tester.resetToStart();
-        System.out.println(tester.burnoutState);
-        System.out.println("Turns left: " + tester.turnsLeft);
-        System.out.println(tester.progress);
+        // Normal forward movement via typeCharacter()
 
+        tester.typeCharacter();
+        System.out.println("Forward Movement Check: " + (tester.getProgress() == 1 ? "Pass!" : "Fail! (" + tester.getProgress() + ")"));
     }
 
 }
