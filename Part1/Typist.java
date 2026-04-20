@@ -24,6 +24,8 @@ public class Typist {
     private int turnsLeft;
     private double typistAccuracy;
 
+    private boolean mistyped;
+
     // Constructor of class Typist
 
     /**
@@ -42,6 +44,8 @@ public class Typist {
         this.progress = 0;
         this.burnoutState = false;
         this.turnsLeft = 0;
+
+        this.mistyped = false;
     }
 
 
@@ -176,6 +180,8 @@ public class Typist {
         if (this.progress < 0) {
             this.progress = 0;
         }
+
+        this.mistyped = true; // Mistype flag assigned
     }
 
     /**
@@ -200,10 +206,13 @@ public class Typist {
         this.typistSymbol = newSymbol;
     }
 
-    public static void main(String[] args) {
-        System.out.println("--- TESTING EVIDENCE ---");
-        Typist tester = new Typist('①', "Tester", 0.5);
-
-
+    public boolean hasMistyped() {
+        return mistyped;
     }
+
+    public void setMistype(boolean status) {
+        this.mistyped = status;
+    }
+
+
 }

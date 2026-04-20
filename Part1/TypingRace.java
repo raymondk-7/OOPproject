@@ -125,7 +125,7 @@ public class TypingRace {
      * If the typist is burnt out, they recover one turn's worth and skip typing.
      * Otherwise:
      *   - They may type a character (advancing progress) based on their accuracy.
-     *   - They may mistype (sliding back) — the chance of a mistype should decrease
+     *   - They may mistype (sliding back) — the chance of the user mistyping* should decrease
      *     for more accurate typists.
      *   - They may burn out — more likely for very high-accuracy typists
      *     who are pushing themselves too hard.
@@ -134,6 +134,8 @@ public class TypingRace {
      */
     private void advanceTypist(Typist theTypist)
     {
+        theTypist.setMistype(false);
+
         if (theTypist.isBurntOut())
         {
             // Recovering from burnout — skip this turn
@@ -148,7 +150,7 @@ public class TypingRace {
         }
 
         // Mistype check — the probability should reflect the typist's accuracy
-        if (Math.random() < theTypist.getAccuracy() * MISTYPE_BASE_CHANCE)
+        if (Math.random() < (1.0 - theTypist.getAccuracy() * MISTYPE_BASE_CHANCE))
         {
             theTypist.slideBack(SLIDE_BACK_AMOUNT);
         }
@@ -169,15 +171,8 @@ public class TypingRace {
      */
     private boolean raceFinishedBy(Typist theTypist)
     {
-        // Ty was confident this condition was correct
-        if (theTypist.getProgress() == passageLength)
-        {
-            return true;
-        }
-        else
-        {
-            return false;
-        }
+        //Corrected statement
+        return theTypist.getProgress() >= passageLength;
     }
 
     /**
@@ -235,17 +230,25 @@ public class TypingRace {
             System.out.print('~');
             spacesAfter--; // symbol + ~ together take two characters
         }
+        else if (theTypist.hasMistyped()) {
+            System.out.print('<'); // Mistype marker!
+            spacesAfter--;
+        }
 
         multiplePrint(' ', spacesAfter);
         System.out.print('|');
         System.out.print(' ');
 
         // Print name and accuracy
-        if (theTypist.isBurntOut())
-        {
+        if (theTypist.isBurntOut()) {
             System.out.print(theTypist.getName()
                 + " (Accuracy: " + theTypist.getAccuracy() + ")"
                 + " BURNT OUT (" + theTypist.getBurnoutTurnsRemaining() + " turns)");
+        }
+        else if (theTypist.hasMistyped()) {
+            System.out.print(theTypist.getName()
+                    + " (Accuracy: " + theTypist.getAccuracy() + ")"
+                    + " - HAS MISTYPED!");
         }
         else
         {
