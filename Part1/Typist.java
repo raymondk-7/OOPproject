@@ -182,13 +182,8 @@ public class Typist {
      */
     public void setAccuracy(double newAccuracy)
     {
-        if (newAccuracy < 0.0) {
-            this.typistAccuracy = 0.0;
-        } else if (newAccuracy > 1.0) {
-            this.typistAccuracy = 1.0;
-        } else {
-            this.typistAccuracy = newAccuracy;
-        }
+        // typistAccuracy is either corrected to 0.0 from a negative number or 1.0 from a larger value.
+        this.typistAccuracy = Math.max(0.0, Math.min(1.0, newAccuracy));
     }
 
     /**
