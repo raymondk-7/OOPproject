@@ -7,7 +7,7 @@
  * It is not optional. Good luck.
  *
  * @author RaymondKabutey
- * @version 0420
+ * @version 1.0
  */
 public class Typist {
     // Fields of class Typist

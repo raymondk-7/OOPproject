@@ -4,7 +4,6 @@ import java.lang.Math;
 /**
  * A typing race simulation. Three typists race to complete a passage of text,
  * advancing character by character — or sliding backwards when they mistype.
- *
  * Originally written by Ty Posaurus, who left this project to "focus on his
  * two-finger technique". He assured us the code was "basically done".
  * We have found evidence to the contrary.
@@ -14,14 +13,14 @@ import java.lang.Math;
  */
 public class TypingRace {
 
-    private int passageLength;   // Total characters in the passage to type
+    private final int passageLength;   // Total characters in the passage to type
     private Typist seat1Typist;
     private Typist seat2Typist;
     private Typist seat3Typist;
 
     // Accuracy thresholds for mistype and burnout events
     // (Ty tuned these values "by feel". They may need adjustment.)
-    private static final double MISTYPE_BASE_CHANCE = 0.3;
+    private static final double MISTYPE_BASE_CHANCE = 0.2;
     private static final int    SLIDE_BACK_AMOUNT   = 2;
     private static final int    BURNOUT_DURATION     = 3;
 
@@ -70,12 +69,12 @@ public class TypingRace {
      * Starts the typing race.
      * All typists are reset to the beginning, then the simulation runs
      * turn by turn until one typist completes the full passage.
-     *
      * Note from Ty: "I didn't bother printing the winner at the end,
      * you can probably figure that out yourself."
      */
     public void startRace()
     {
+        int raceTurns = 0;
         boolean finished = false;
 
         // Reset all typists to the start of the passage
@@ -86,13 +85,15 @@ public class TypingRace {
 
         while (!finished)
         {
+            raceTurns++;
+
             // Advance each typist by one turn
             advanceTypist(seat1Typist);
             advanceTypist(seat2Typist);
             advanceTypist(seat3Typist);
 
             // Print the current state of the race
-            printRace();
+            printRace(raceTurns);
 
             // Check if any typist has finished the passage
             if ( raceFinishedBy(seat1Typist) || raceFinishedBy(seat2Typist) || raceFinishedBy(seat3Typist) )
@@ -121,7 +122,7 @@ public class TypingRace {
 
     /**
      * Simulates one turn for a typist.
-     *
+
      * If the typist is burnt out, they recover one turn's worth and skip typing.
      * Otherwise:
      *   - They may type a character (advancing progress) based on their accuracy.
@@ -150,7 +151,7 @@ public class TypingRace {
         }
 
         // Mistype check — the probability should reflect the typist's accuracy
-        if (Math.random() < (1.0 - theTypist.getAccuracy() * MISTYPE_BASE_CHANCE))
+        if (Math.random() < (1.0 - theTypist.getAccuracy()) * MISTYPE_BASE_CHANCE)
         {
             theTypist.slideBack(SLIDE_BACK_AMOUNT);
         }
@@ -160,6 +161,7 @@ public class TypingRace {
         if (Math.random() < 0.05 * theTypist.getAccuracy() * theTypist.getAccuracy())
         {
             theTypist.burnOut(BURNOUT_DURATION);
+
         }
     }
 
@@ -180,7 +182,7 @@ public class TypingRace {
      * Shows each typist's position along the passage, burnout state,
      * and a WPM estimate based on current progress.
      */
-    private void printRace()
+    private void printRace(int turns)
     {
         System.out.print('\u000C'); // Clear terminal
 
@@ -188,13 +190,13 @@ public class TypingRace {
         multiplePrint('=', passageLength + 3);
         System.out.println();
 
-        printSeat(seat1Typist);
+        printSeat(seat1Typist, turns);
         System.out.println();
 
-        printSeat(seat2Typist);
+        printSeat(seat2Typist, turns);
         System.out.println();
 
-        printSeat(seat3Typist);
+        printSeat(seat3Typist, turns);
         System.out.println();
 
         multiplePrint('=', passageLength + 3);
@@ -204,20 +206,24 @@ public class TypingRace {
 
     /**
      * Prints a single typist's lane.
-     *
+
      * Examples:
      *   |          ⌨           | TURBOFINGERS (Accuracy: 0.85)
      *   |    [zz]              | HUNT_N_PECK  (Accuracy: 0.40) BURNT OUT (2 turns)
-     *
+
      * Note: Ty forgot to show when a typist has just mistyped. That would
      * be a nice improvement — perhaps a [<] marker after their symbol.
      *
      * @param theTypist the typist whose lane to print
      */
-    private void printSeat(Typist theTypist)
+    private void printSeat(Typist theTypist, int turns)
     {
         int spacesBefore = theTypist.getProgress();
         int spacesAfter  = passageLength - theTypist.getProgress();
+
+        // Calculating WPM for each typist...
+        double minutes = (turns * 0.2) / 60.0;
+        int wpm = (minutes > 0) ? (int)((theTypist.getProgress() / 5.0) / minutes) : 0;
 
         System.out.print('|');
         multiplePrint(' ', spacesBefore);
@@ -253,7 +259,8 @@ public class TypingRace {
         else
         {
             System.out.print(theTypist.getName()
-                + " (Accuracy: " + theTypist.getAccuracy() + ")");
+                    + " (Accuracy: " + theTypist.getAccuracy() + ")"
+                    + " | " + wpm + " WPM.");
         }
     }
 
@@ -273,7 +280,7 @@ public class TypingRace {
         }
     }
 
-    public static void main(String[] a) {
+    public static void main(String[] args) {
 
         // Typing race made
         TypingRace race = new TypingRace(50);
