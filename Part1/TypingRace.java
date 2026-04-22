@@ -1,5 +1,7 @@
 import java.util.concurrent.TimeUnit;
 import java.lang.Math;
+import java.util.Scanner;
+import java.util.ArrayList;
 
 /**
  * A typing race simulation. Three typists race to complete a passage of text,
@@ -13,16 +15,18 @@ import java.lang.Math;
  */
 public class TypingRace {
 
-    private final int passageLength;   // Total characters in the passage to type
-    private Typist seat1Typist;
-    private Typist seat2Typist;
-    private Typist seat3Typist;
+    Scanner sc = new Scanner(System.in);
+    private ArrayList<Typist> racers = new ArrayList<>();
+
+    private int passageLength;   // Total characters in the passage to type
+
 
     // Accuracy thresholds for mistype and burnout events
     // (Ty tuned these values "by feel". They may need adjustment.)
     private static final double MISTYPE_BASE_CHANCE = 0.2;
-    private static final int    SLIDE_BACK_AMOUNT   = 2;
+    private static int SLIDE_BACK_AMOUNT   = 2;
     private static final int    BURNOUT_DURATION     = 3;
+    private boolean caffeineMode = false;
 
     /**
      * Constructor for objects of class TypingRace.
@@ -34,9 +38,7 @@ public class TypingRace {
     public TypingRace(int passageLength)
     {
         this.passageLength = passageLength;
-        seat1Typist = null;
-        seat2Typist = null;
-        seat3Typist = null;
+
     }
 
     /**
@@ -77,34 +79,58 @@ public class TypingRace {
         int raceTurns = 0;
         boolean finished = false;
 
+
+
         // Reset all typists to the start of the passage
         // (Ty was in a hurry here)
         seat1Typist.resetToStart();
         seat2Typist.resetToStart();
         seat3Typist.resetToStart();
 
+
         while (!finished)
         {
             raceTurns++;
 
+                if (raceTurns == 11) {
+
+                    for (Typist t : racers) {
+
+                        double currentAccuracy = t.getAccuracy();
+                        if (currentAccuracy - 0.2 > 1) {
+                            currentAccuracy = 1; // Soft cap
+                        } else {
+                            t.setAccuracy(currentAccuracy + 0.2);
+                        }
+                    }
+                    // the PDF was kind of unclear about whether wpm increases or just accuracy.
+                    // 11 instead of 10 since if statement is AT THE TOP. change is made after 10 turns
+
+                }
+            }
+
             // Advance each typist by one turn
-            advanceTypist(seat1Typist);
-            advanceTypist(seat2Typist);
-            advanceTypist(seat3Typist);
+            for (Typist t : racers) {
+                advanceTypist(t);
+            }
 
             // Print the current state of the race
             printRace(raceTurns);
 
             // Check if any typist has finished the passage
-            if ( raceFinishedBy(seat1Typist) || raceFinishedBy(seat2Typist) || raceFinishedBy(seat3Typist) )
-            {
-                finished = true;
+            for (Typist t : racers) {
+                if (raceFinishedBy(t)) {
+                    finished = true;
+                    break; // Stop checking others! We found a winner.
+                }
             }
 
             // Wait 200ms between turns so the animation is visible
             try {
                 TimeUnit.MILLISECONDS.sleep(200);
-            } catch (Exception e) {}
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
         }
 
         // TODO (Task 2a): Print the winner's name here (DONE)
@@ -280,10 +306,139 @@ public class TypingRace {
         }
     }
 
+    // determine passage length
+    public int selectPassage() {
+
+        String choice = "";
+
+        while (!choice.equals("Short") && !choice.equals("Medium") && !choice.equals("Long")) {
+            System.out.println("Select Difficulty: (Short = 50 characters, Medium = 100 characters, Long = 200 characters)");
+            choice = sc.nextLine();
+            if (!choice.equals("Short") && !choice.equals("Medium") && !choice.equals("Long")) {
+                System.out.println("Input is case sensitive! Please try again.");
+            }
+        }
+
+        System.out.println(choice + " difficulty selected successfully.");
+        // Switch statement determining what to change the length to
+        switch (choice) {
+            case "Short" -> { return 50; }
+            case "Medium" -> { return 100; }
+            case "Long" -> { return 200; }
+            default -> {
+                // In case the switch statement is reached and choice = neither given option
+                System.out.println("Error encountered, defaulting to Short difficulty.");
+                return 50;
+            }
+        }
+    }
+
+    // 2-6 players allowed
+    public void seatCount() {
+        //For each restart.
+        racers.clear();
+
+        String userInput;
+        int count = 0;
+
+        String playerName;
+        double accuracy = -1.0;
+
+        char[] symbols = {'①', '②', '③', '④', '⑤', '⑥'};
+
+        while (count > 6 || count < 2) {
+
+            System.out.println("How many racers will be competing? (2-6)");
+            try {
+                userInput = sc.nextLine();
+                count = Integer.parseInt(userInput);
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input. Please try again");
+                count = 0;
+            }
+
+        }
+
+        for (int i = 0; i < count; i++) {
+
+            accuracy = -1.0;
+
+            System.out.println("What's the name of this player?");
+            playerName = sc.nextLine();
+
+            while (accuracy < 0.0 || accuracy > 1.0) {
+                try {
+                    System.out.println("What's the accuracy of this player?");
+                    userInput = sc.nextLine();
+                    accuracy = Double.parseDouble(userInput);
+                    accuracy = (double) Math.round(accuracy * 100.0) / 100.0;
+                } catch (NumberFormatException e) {
+                    System.out.println("Accuracy must be a decimal number up to 1.00.");
+                    accuracy = -1.0;
+                }
+            }
+
+            Typist newTypist = new Typist(symbols[i], playerName, + accuracy);
+            racers.add(newTypist);
+        }
+
+    }
+
+    // Up to three modifiers allowed: autocorrect, caffeine mode, night shift
+    public void addModifiers() {
+
+
+        System.out.println("-- BEFORE YOU START --");
+        System.out.println("There are three modifiers you can configure.");
+
+        boolean autocorrect = toggleModifiers("Autocorrect On/Off: When enabled, the slideBack amount is halved, simulating modern phone keyboards.");
+        if (autocorrect) {
+            SLIDE_BACK_AMOUNT /= 2;
+        }
+
+        boolean caffeine = toggleModifiers("Caffeine Mode: All typists gain a temporary speed boost for the first 10 turns, followed by increased burnout risk.");
+        if (caffeine) {
+            caffeineMode = true;
+        }
+
+        boolean nightShift = toggleModifiers("Night Shift: Accuracy ratings are slightly reduced across the board: everyone is tired.");
+        if (nightShift) {
+            for (Typist t : racers) {
+                // Typist is private. Sets accuracy in typist class
+                double currentAccuracy = t.getAccuracy();
+                if (currentAccuracy - 0.1 < 0) {
+                    currentAccuracy = 0.01; // Soft cap
+                } else {
+                    t.setAccuracy(currentAccuracy - 0.1);
+                }
+            }
+        }
+    }
+
+    public boolean toggleModifiers(String message) {
+
+        //Handles boolean values whilst the above method handles the modifier messages.
+
+        String input;
+
+        do {
+            System.out.println(message);
+            System.out.println("Would you like to toggle this race modifier? (Y/N");
+            input = sc.nextLine().trim().toUpperCase(); // Allows for lowercase
+        } while (!input.equals("Y") && !input.equals("N"));
+
+        //Returned to addModifiers
+        return input.equals("Y");
+    }
+
     public static void main(String[] args) {
 
         // Typing race made
-        TypingRace race = new TypingRace(50);
+        TypingRace race = new TypingRace(0);
+
+        race.passageLength = race.selectPassage();
+        race.seatCount();
+        race.addModifiers();
 
         // Adding typists' symbol, name, accuracy and seat number
         race.addTypist(new Typist('①', "Alice", 0.8), 1);
