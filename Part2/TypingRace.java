@@ -116,7 +116,6 @@ public class TypingRace {
 
         boolean finished = false;
 
-
         for (Typist t : racers) {
             t.resetToStart();
         }
@@ -169,9 +168,16 @@ public class TypingRace {
             sb.append("|");
             sb.append(" ".repeat(Math.max(0, progress)));
             sb.append(t.getSymbol());
+
             sb.append(" ".repeat(Math.max(0, passageLength - progress)));
-            sb.append("|\n");
+            sb.append("|");
+
+            sb.append(t.getWordsPerMinute()).append(" WPM\n");
+
         }
+
+        sb.append("  [~] = burnt out    [<] = just mistyped");
+
         return sb.toString();
     }
 
@@ -194,6 +200,16 @@ public class TypingRace {
 
         for (Typist t : racers) {
             advanceTypist(t);
+            double minutes = (turnCount * 0.2) / 60.0;
+
+            // Avoid division by zero at the very start of the race
+            int wpm = (minutes > 0) ? (int)((t.getProgress() / 5.0) / minutes) : 0;
+
+            t.setWordsPerMinute(wpm);
+
+            if (wpm > t.getBestWPM()) {
+                t.setBestWPM(wpm);
+            }
         }
     }
 
@@ -229,7 +245,7 @@ public class TypingRace {
         statsAndAnalytics();
 
         // Ask to play again
-        restartRace();
+        new Thread(this::restartRace).start();
     }
 
     public void restartRace() {
@@ -244,15 +260,18 @@ public class TypingRace {
         } while (!"YES".equals(userInput) && !"NO".equals(userInput));
 
         if ("YES".equals(userInput)) {
-
             System.out.println("You may change the race's length and its modifiers.");
 
-            TypingRace race = new TypingRace(0);
+            // Update THIS existing object, don't make a new one!
+            this.passageLength = this.selectPassage();
+            this.addModifiers();
+            this.startRace(); // This resets typist positions/stats
 
-            race.passageLength = race.selectPassage();
-            race.addModifiers();
-            race.startRace();
-
+            System.out.println("Setup complete! Click 'Start Race' in the window to go again.");
+        }
+        else if ("NO".equals(userInput)) {
+            System.out.println("Thanks for playing! Closing game...");
+            System.exit(0); // 0 means the program closed normally without errors
         }
     }
 

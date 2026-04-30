@@ -16,6 +16,9 @@ public class RaceController {
     }
 
     private void startTimer() {
+
+        this.turnCounter = 0;
+
         timer = new Timer(200, e -> {
             if (!model.isFinished()) {
                 turnCounter++;
@@ -23,6 +26,8 @@ public class RaceController {
                 view.updateDisplay(model.getRaceStateString());
             } else {
                 timer.stop();
+                
+                view.updateDisplay(model.getRaceStateString() + "\n\n [!] RACE OVER. Check console to restart or exit.");
 
                 model.finishRace();
             }

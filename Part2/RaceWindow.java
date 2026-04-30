@@ -10,9 +10,16 @@ public class RaceWindow extends JFrame {
     public RaceWindow() {
 
         this.setLayout(new BorderLayout());
+        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         display = new JTextArea(20, 50);
-        display.setFont(new Font("Monospaced", Font.PLAIN, 14));
+
+        display.setBackground(new Color(40, 44, 52));        // Background color
+        display.setForeground(Color.WHITE);        // "Matrix" style green text
+        display.setCaretColor(Color.WHITE);        // The blinking cursor color
+
+        display.setFont(new Font("Monospaced", Font.PLAIN, 18));
+
         startBtn = new JButton("Start Race");
 
         this.add(new JScrollPane(display), BorderLayout.CENTER);

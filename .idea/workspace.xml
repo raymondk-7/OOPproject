@@ -6,7 +6,11 @@
   <component name="ChangeListManager">
     <list default="true" id="8c83cda7-5786-41c5-8afb-22450365617f" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/OOPproject.iml" beforeDir="false" afterPath="$PROJECT_DIR$/OOPproject.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Part2/RaceController.java" beforeDir="false" afterPath="$PROJECT_DIR$/Part2/RaceController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Part2/RaceWindow.java" beforeDir="false" afterPath="$PROJECT_DIR$/Part2/RaceWindow.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Part2/TypingRace.java" beforeDir="false" afterPath="$PROJECT_DIR$/Part2/TypingRace.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/OOPproject/RaceController.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/OOPproject/RaceController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/OOPproject/RaceWindow.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/OOPproject/RaceWindow.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/out/production/OOPproject/TypingRace.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/OOPproject/TypingRace.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
